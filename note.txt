@@ -1,0 +1,340 @@
+----------------------------- PAGE 1
+
+
+
+DERL was used to see relationship between
+- environemental complexity
+- evolved morphology
+- intelligent control
+making calculations "in silico" (on PC) is challenging
+==> DERl : computational framework that make evolve diverse agents morphologies to learn movement and manipulation i tasks
+- la complexité d'un environnement force l'intelligence morphologique (= morphologie facilite l'apprentisage et réalisation de tâche) 
+- Baldwin effect : stuff that work good are more selected (because there is more over time)
+- Explain all of the above because the bodies are energy efficient and physically stable ==> it is ezasier to learn tasks with that and control (what tho ?)
+
+
+
+----------------------------- PAGE 2
+
+
+
+
+intelligent behavior are learned fast by agents that are well adapted to it (i.e having arms make it easier to carry stuff than being armless)
+complex environnement is challenging because
+- looking over many morphologies (like A LOT)
+- need a lot of calculation (whole life cycle)
+prior work said
+- we give you a set morphology (and stuff you evolve to, but not all possibilites)
+- find optimal parameters given a set morphology
++ to make the selection process (who is better) long
+- not take data it gathered during its life (raw sensory observations)
+- learn controls with not a lot of parameters
+- predict the best morphology
+- instead if like Darwin passing body evolution and all, we also pass infos (Lamarckian)
++ prior works were limited in tasks and environnement
+____
+DERL :
+- choose which creature is better by seeing which is better to learn fact and efficiently
+- demonstrate correlation between environnement and adaptation of morphology (intelligence morphologique)
+- Baldwin effect on those who learn and evolve ==> those who suck are rapidly eliminated (those who learn fast are more present than those who are slow as fuck)
+- prove that there is a correlation with points above and the fast the creature is physically stable and efficient in energy
+___
+DERL is :
+- using MuJoCo ==> real physics ==> usage for robotic
+
+
+cycle
+1. pick 4 random agents from current population
+2. the best one among the 4 = becomes the parent
+3. make a mutated copy of that parent = the child
+4. child learns, gets evaluated, joins the population
+5. child gets fitness score
+6. child joins population
+7. oldest agent gets kicked out
+8. repeat immediately, no waiting
+
+NOTE : each agents is UNIQUE (no duplication)
+___
+
+DERL use MuJoCo because its the best unlike before with hand-crafter engines
+and also it allow to train agents on locomotion and manipulation without having a base model (correct ?)
+
+----------------------------- PAGE 3
+
+An agent body is :
+
+a head (sphere)
+
+limb (cylinder)
+
+A limb :
+- can be added / deleted
+- change its degrees of freedom 
+- rotation limits
+- gear ratios (how fast it move and how force is spent)
+
+
+Also the creature is kept symetrical ==> no need to learn balancing on one side, its stable so faster learning
+
+
+The creature is a tree "kinematic tree" #nerd, head is root, limbs are branches
+
+~10¹⁸ possible unique bodies with less than 10 limbs
+==> is why searching it is so hard and why DERL needs to be efficient
+
+___
+
+
+3 environment
+
+- flat terrain FT
+
+- variable terrain VT
+
+- variable terrain + need to move/push something (without grabbing) MVT
+
+On each agent run : VT is a new random terrain
+
+MVT is hard because it need to move something while moving in a VT
+
+
+
+///////////////
+
+
+DERL is the FIRST to simultaneously evolve bodies AND learn controllers across all 3 environments at this scale
+
+- to avoid having ONE SINGLE "specie" DERL tournament thing allow for weak agents to produce strong descendant
+
+==> final is efficient AND diverse (on prior work it was one or the other)
+
+____
+
+
+all environments : similar mass and ~16 degrees of freedom
+- FT agents : limbs spread far apart, wide range of motion, two specie : falling-forward OR lizard-like
+
+- VT agents : similar to FT but more stable, ex : two symmetrical front limbs instead of one ==> better balance on rough terrain
+
+- MVT agents : develop forward-reaching arms like pincers/claws ==> to push/guide the box to goal (= crab like)
+
+
+----------------------------- PAGE 4
+
+
+what prior work did : how is that creature looking for this task
+
+what DERL added : how fast can it adapt to a new task ?
+
+HOW did they do it ?
+
+take those goods agents :
+- tasked them of 8 stuff they never saw
+- learn from scratch each time (so any difference in performance = purely due to the body, not prior learning)
+
+3 categories of task :
+- agility : patrol, point navigation, obstacle, exploration
+
+- stability : escape, incline
+
+- manipulation : push box incline, manipulate ball
+
+an agent in MVT perform best on all 8 : its basically god   (MVT beats FT on 7/8 tasks, VT beats FT on 5/6 tasks in agility/stability)
+
+
+----------------------------- PAGE 5 : HYPOTHESIS
+
+Hypothesis testing : complex environment = complex body
+
+agents in MVT are BETTER than FT in 7 tasks
+
+agents in VT are better at 5/6 of tasks in agility and stability but similar in manipulation than FT
+
+==> complex environment allow to learn stuff that easy env cannot (like balancing between rocks, a flat terrain doesnt have this, but a complex on do)
+
+
+
+they also tested with 1/5th of normal learning time 
+==> gap between MVT/VT and FT becomes EVEN bigger 
+==> complex environment bodies don't just perform better, they learn FASTER too
+
+___
+
+Baldwin effect : the speed of learning itself gets encoded into the body over generations
+
+- Lamarckian : stuff learned by parents are passed down
+==> IRL its by the DNA
+
+Baldwin said : so the stuff that are learned overtime are instinctual then become genetical
+
+
+
+Example : 
+
+if you can't walk, meaning you'd die, so the body try to evolve and reward great evolutions, BUT IT'S SLOW AF.
+over time your descendant will learn that faster because their body allow for it while you struggled
+==> it got time to learn new stuff you didn't (to busy struggling)
+
+And difference is that Lamarckian = your descendant know all of what you did
+Baldwin = your descendant got a body that make it learn the same thing faster
+
+
+So Baldwin = learning starts as phenotypic (learned during life) ==> slowly gets "absorbed" into the genotype (body shape) over generations
+
+----------------------------- PAGE 6
+
+some guys tested Baldwin effect with soft robots (like blobs, not rigid like DERL), but 
+
+- they learned from set controls, they can't learn/be influenced by environnment
+- the body doesnt change according to what it experienced before
+- only one task
+- its not learned from scratch and passed down
+==> weak baldwin like simulation
+
+
+
+and DERL make it so agent learn from scratch
+
+- the best are those who performed well, the time is not a condition
+
+YET it still select the fastest ones
+
+
+
+also it is proven by this : the top 100 agents make it so their descendant learned all in half the time after 10 generation
+
+learning curve decrease overtime
+
+gen 1 vs gen 8 : gen 8 performs 2x better AND reaches gen 1's final performance in 1/5th the time
+
+
+======> could be exploited to build agents that learn new tasks faster (lower sample complexity) and generalize better
+
+
+____
+
+
+Why baldwin effect occur AND complex environment = complex body ???
+
+
+- evolution choose bodies that use best the __passive physic__ (what the body does naturally without the brain telling)
+i.e "that shape is taking great advantage of physics"
+
+- evolution choose shapes that are efficients at __controlled physic__ (what the brain told)
+i.e "that shape is great at doing what the brain told too"
+
+
+
+
+CoW (cost of work) = how much energy spent to move unit mass (like X Watt to move 1kg)
+
+
+bodies werent told to base themselves on energy efficiency
+yet it did
+
+
+AND Bodies grow larger because they are more efficient in passive physics, which make the body spending less in controlled physic
+
+
+
+
+///////////////////
+
+
+simple analogy :
+
+a well-designed heavy sailboat can go faster and further than a poorly designed light one
+the shape catches the wind better (passive physics) so the engine (brain/controller) doesn't need to work as hard
+
+SMALL MOTORIZED SPEEDBOAT VS HUGE SAILBOAT
+
+
+///////////
+
+
+- more energy efficient ==> performs better AND learns faster
+
+- more stable ==> same
+
+- both improve together with learning speed over generations
+
+==> energy efficiency + stability are the physical reasons behind both morphological intelligence AND Baldwin effect
+
+
+
+
+Why final creatures select learning speed ?
+
+- efficient bodies perform well at the END of learning but they ALSO happen to learn faster at the BEGINNING
+==> by only rewarding final performance, evolution accidentally also rewards fast learning
+==> this explains the "strong" Baldwin effect
+
+
+Why complex environments produce smarter bodies ?
+
+FT : one subtask (just walk)
+VT : multiple subtasks (walk + handle hills + steps + rubble)
+MVT : even more subtasks (all of VT + manipulation)
+more subtasks in same learning time ==> higher implicit pressure for efficiency + stability
+==> MVT/VT bodies end up more efficient, more stable, better at new tasks
+
+----------------------------- PAGE 7
+
+
+IA that try to reproduce and augment biological intelligence, focused on not having a body
+
+but having a body make it easier to learn and augment the intelligence
+
+__
+
+DERL strength is to find a variety of solutions
+
+asynchronous tournaments + age-based removal = weaker selection pressure = more diverse solutions survive
+
+
+
+__
+
+DERL proved that environment, learning and evolution can all help having bodies that use best of the passive physic
+
+also stuff that learn in hard environment are better at learning new things
+
+and so the body is tied to that learning fast new thing event
+
+
+
+__
+
+
+Baldwin effect proven :
+
+intelligence transfers FROM phenotype (learned behavior during life) TO genotype (body shape in DNA)
+
+this is conjectured to have happened in real animals too
+
+Example : Baldwin transfer may have freed up brain resources to learn language and imitation in humans
+
+
+
+==> the body "absorbs" routine tasks so the brain can focus on more complex new things
+
+
+___
+
+
+A correlation was found that the process of evolution choose stuffs it wasnt told to 
+
+Evolution was only told to maximize final performance
+it implicitly also selected for energy efficiency, passive stability, and learning speed
+
+__
+
+Future work :
+
+- more realistic and open-ended environments
+- multi-agent environments (multiple creatures interacting) ==> CODE BH ET CONCOURS DE LEZARD
+- better evaluation tasks closer to human-relevant behaviors ==>  have task that are more like what human does
+
+
+----------------------------- UNTIL PAGE 8 (after is useless data)
+
